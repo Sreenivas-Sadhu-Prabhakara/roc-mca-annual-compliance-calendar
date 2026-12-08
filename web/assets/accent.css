@@ -1,0 +1,6 @@
+/* One accent colour for this tool: the registry blue of a filing receipt.
+   --tool is used for solid fills and borders, --tool-text for type, which
+   needs to stay legible on both surfaces. */
+:root { --tool:#1d4ed8; --tool-text:#1d4ed8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tool:#6d93ff; --tool-text:#9db6ff; } }
+:root[data-theme="dark"] { --tool:#6d93ff; --tool-text:#9db6ff; }

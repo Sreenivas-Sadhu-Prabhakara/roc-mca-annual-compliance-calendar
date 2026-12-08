@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>ROC/MCA Annual Compliance Calendar · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> ROC/MCA Compliance Calendar <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Company secretaries &amp; small company founders · India</p>
+    <h1>The annual filing calendar for every company and LLP you look after</h1>
+    <p class="lede">AOC-4, MGT-7, DIR-3 KYC, DPT-3, MSME-1, LLP Forms 8 and 11 — dated from each entity's own financial year and its own annual general meeting, with the papers each form needs and what every further day of delay is adding to the additional fee.</p>
+    <div class="who">
+      <span class="pill">Practising company secretaries, Pvt Ltd / OPC / LLP</span>
+      <span class="pill reg">Companies Act 2013 · LLP Act 2008 · MCA Rules</span>
+      <span class="pill">Runs on your machine, nothing leaves it</span>
+    </div>
+  </section>
+
+  <div class="asofline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label for="within">Agenda horizon <span class="hint">days ahead; overdue work is always shown</span></label>
+      <div class="inp"><input type="number" id="within" min="0" max="3650" step="1"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Practice board</button>
+    <button type="button" data-tab="agenda" aria-pressed="false">What's due</button>
+    <button type="button" data-tab="calendar" aria-pressed="false">Entity calendar</button>
+    <button type="button" data-tab="entity" aria-pressed="false">Add or edit an entity</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Fees &amp; settings</button>
+    <button type="button" data-tab="rules" aria-pressed="false">The rules it uses</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── practice board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>Every client, worst first</h2>
+    <div class="counts" id="board-counts"></div>
+    <div class="headline" id="board-headline"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Entity</th><th>Kind</th><th class="num">Overdue</th><th class="num">Due soon</th>
+            <th class="num">Filed</th><th>Next due</th><th class="num">Fee so far</th><th class="num">Per day</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No entities yet. Add your first client under <strong>Add or edit an entity</strong> — a name, the kind, and the date of incorporation is all it needs.</p>
+    <p class="note">The board carries the financial year in progress and the <span id="board-years"></span> closed years behind it, which is how a client taken on with several years of filings missing shows all of them. <strong>Fee so far</strong> is only the obligations whose additional fee this tool is willing to estimate — the flat per-day ones and the per-person director KYC fee. Forms whose fee steps by bands of a normal fee that depends on authorised capital are counted separately and not priced; the count is shown beside the total.</p>
+  </section>
+
+  <!-- ───────── agenda ───────── -->
+  <section class="card panel" id="panel-agenda" hidden>
+    <h2>What's due, across every client</h2>
+    <div class="counts" id="agenda-counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="agenda-table">
+        <thead>
+          <tr>
+            <th>Status</th><th>Due</th><th>Entity</th><th>Form</th><th>Period</th>
+            <th class="num">Days</th><th>Ready</th><th class="num">Fee so far</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="agenda-empty" hidden>Nothing is due inside the horizon and nothing is overdue.</p>
+    <div class="btnrow">
+      <a class="btn" id="agenda-csv" href="/api/agenda.csv" download>Download as CSV</a>
+      <a class="btn ghost" id="agenda-ics" href="/api/agenda.ics" download>Add to my calendar (.ics)</a>
+      <a class="btn ghost" id="entities-csv" href="/api/entities.csv" download>Export the entity register</a>
+    </div>
+    <p class="note">The .ics file holds one all-day event per pending obligation with a reminder set to your urgent band. It is a file, not a subscription: download it again when the register changes.</p>
+  </section>
+
+  <!-- ───────── entity calendar ───────── -->
+  <section class="card panel" id="panel-calendar" hidden>
+    <h2>One entity, one financial year</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="cal-entity">Entity</label>
+        <select id="cal-entity"></select>
+      </div>
+      <div class="field">
+        <label for="cal-fy">Financial year <span class="hint">the first one may be longer than twelve months</span></label>
+        <select id="cal-fy"></select>
+      </div>
+    </div>
+    <p class="fyline" id="cal-fyline"></p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="cal-table">
+        <thead>
+          <tr>
+            <th>Status</th><th>Form</th><th>Period</th><th>Due</th>
+            <th class="num">Days</th><th>Ready</th><th class="num">Fee so far</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="cal-empty" hidden>Nothing to show. Pick an entity above.</p>
+
+    <div id="cal-detail"></div>
+
+    <div class="btnrow">
+      <a class="btn ghost" id="cal-csv" href="/api/calendar.csv" download>Download this calendar as CSV</a>
+    </div>
+  </section>
+
+  <!-- ───────── entity form ───────── -->
+  <section class="card panel" id="panel-entity" hidden>
+    <h2>Add or edit an entity</h2>
+    <p class="hint">Five facts date the whole calendar: what it is, when it was incorporated, whether it is a small company, how many people hold a DIN, and whether it owes micro or small suppliers past the payment period. Nothing else is needed and nothing is sent anywhere.</p>
+    <form id="entity-form" autocomplete="off">
+      <input type="hidden" id="ent-id">
+      <div class="row2">
+        <div class="field">
+          <label for="ent-name">Name <span class="hint">as on the certificate of incorporation</span></label>
+          <div class="inp"><input type="text" id="ent-name" maxlength="200" required></div>
+        </div>
+        <div class="field">
+          <label for="ent-kind">Kind</label>
+          <select id="ent-kind"></select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="ent-reg">CIN or LLPIN <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="ent-reg" maxlength="50"></div>
+        </div>
+        <div class="field">
+          <label for="ent-inc">Incorporated on</label>
+          <div class="inp"><input type="date" id="ent-inc" required></div>
+        </div>
+        <div class="field">
+          <label for="ent-dins">DIN / DPIN holders on 31 March <span class="hint">drives the KYC exposure</span></label>
+          <div class="inp"><input type="number" id="ent-dins" min="0" max="200" step="1"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="ent-auditor">Auditor appointed on <span class="hint">the meeting date; puts ADT-1 on that year only</span></label>
+          <div class="inp"><input type="date" id="ent-auditor"></div>
+        </div>
+        <div class="field">
+          <label for="ent-contact">Who sends the papers <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="ent-contact" maxlength="100"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="ent-small"> <span>Small company — files the abridged MGT-7A. Your call: the s.2(85) thresholds are revised and are not hard-coded here.</span></label>
+        <label><input type="checkbox" id="ent-msme"> <span>Owes micro or small enterprise suppliers past the payment period — puts the half-yearly MSME-1 on the calendar.</span></label>
+        <label id="ent-extend-wrap"><input type="checkbox" id="ent-extend"> <span>LLP only: take the option to run the first financial year on to the following 31 March (LLP Act s.2(1)(l)).</span></label>
+      </div>
+      <div class="field">
+        <label for="ent-notes">Notes <span class="hint">optional</span></label>
+        <div class="inp"><textarea id="ent-notes" rows="2" maxlength="500"></textarea></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="submit" id="ent-save">Save entity</button>
+        <button class="btn ghost" type="button" id="ent-clear">Clear the form</button>
+        <button class="btn ghost danger" type="button" id="ent-delete" hidden>Remove this entity and its filings</button>
+      </div>
+    </form>
+    <p class="note" id="ent-fy-preview"></p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Fee rates, reminder bands and where the data lives</h2>
+
+    <h3 class="sub">Additional fee rates</h3>
+    <p class="hint">Every rate is yours to set and every one is labelled <em>check current rules</em>. MCA amends the fee tables by notification and has waived or extended deadlines by general circular after the statutory date had passed; a rate compiled into a binary is out of date the moment it ships. Set a rate back to the shipped default to drop your override, so a later correction reaches you.</p>
+    <div id="rate-list"></div>
+
+    <h3 class="sub">Reminder bands</h3>
+    <p class="hint">Days before the due date at which a row turns amber, then red. This tool's own convention, no part of any rule.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="tier-notice">Notice</label>
+        <div class="inp"><input type="number" id="tier-notice" min="0" max="3650" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="tier-warn">Warn</label>
+        <div class="inp"><input type="number" id="tier-warn" min="0" max="3650" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="tier-urgent">Urgent</label>
+        <div class="inp"><input type="number" id="tier-urgent" min="0" max="3650" step="1"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Whose register this is</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="prac-name">Practice or firm</label>
+        <div class="inp"><input type="text" id="prac-name" maxlength="200"></div>
+      </div>
+      <div class="field">
+        <label for="prac-contact">Contact</label>
+        <div class="inp"><input type="text" id="prac-contact" maxlength="200"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" type="button" id="settings-save">Save settings</button>
+    </div>
+
+    <h3 class="sub">Your data</h3>
+    <p class="note">Everything is in one JSON file at <code id="data-file-full"></code>, readable by you and nobody else. Back it up like any other working paper. The tool makes no outbound network connection: it does not talk to MCA21, it files nothing for you, and it reports nothing to anybody.</p>
+  </section>
+
+  <!-- ───────── the rules ───────── -->
+  <section class="card panel" id="panel-rules" hidden>
+    <h2>The rules this tool implements</h2>
+    <p class="hint">Each obligation is listed with the provision that creates it and the timing in that provision's own words. Where a figure could not be stated with confidence it is a parameter you set, not a number asserted here.</p>
+    <div id="rule-list"></div>
+    <h3 class="sub">What it does not do</h3>
+    <ul class="scope">
+      <li><strong>Extensions and waivers.</strong> MCA extends deadlines and waives additional fees by general circular, sometimes after the statutory date. This tool uses the statutory dates only. Move the <em>as of</em> date or edit the rate to model a relaxation.</li>
+      <li><strong>Penalties under the Act.</strong> The additional fee for filing late is estimated. The separate penalties — s.92(5), s.137(3), s.99, LLP Act s.34 and s.35, s.405(4) — are the Registrar's and the Tribunal's to decide and are not computed.</li>
+      <li><strong>Slab fees.</strong> Where the additional fee is a multiple of a normal fee that itself depends on authorised capital, the row is tracked and left unpriced. The sibling Open MSME tool <em>roc-mca-llp-filing-deadline-penalty</em> prices those delay bands for a single entity.</li>
+      <li><strong>Event-based filings.</strong> DIR-12, MGT-14, INC-22, SH-7, CHG-1, BEN-2, PAS-6, INC-20A, LLP Forms 3 and 4, CSR-2, AOC-4 CFS and XBRL, and anything a listed company files, are out of scope. This is an annual calendar.</li>
+      <li><strong>Day counting.</strong> A period measured from an event counts the day of the event as day one, which gives the earlier of the two readings — AOC-4 on 29 October for a 30 September meeting. A period from the close of a year starts the day after it, giving LLP Form 11 on 30 May. Where a single day decides it, file early.</li>
+      <li><strong>The fifteen-month gap between meetings</strong> under s.96 is not checked; only the six-month rule from the year end.</li>
+      <li><strong>Importing clients in bulk.</strong> Entities are added one at a time through the form. The data file is plain JSON if you would rather paste a list into it.</li>
+    </ul>
+    <p class="note">A planning aid, not legal advice. Confirm every date and every figure against the current Act, Rules and MCA circulars before you rely on it or give a client a number.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — open-source tools for micro and small businesses in India and the Philippines. MIT licensed. Runs entirely on your machine.</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

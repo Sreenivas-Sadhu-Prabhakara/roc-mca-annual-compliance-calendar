@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>ROC/MCA Annual Compliance Calendar · Open MSME</title>
+<meta name="description" content="A free, single-binary compliance calendar for a portfolio of Indian companies and LLPs: AOC-4, MGT-7/7A, DIR-3 KYC, DPT-3, MSME-1, ADT-1 and LLP Forms 8 and 11, dated from each entity's own financial year and annual general meeting, with a document checklist per form and a live estimate of the additional fee each day of delay is adding.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> ROC/MCA Compliance Calendar <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Professional services · India</p>
+    <h1>The ROC and MCA annual compliance calendar for every entity a practice carries</h1>
+    <p class="lede">A practice does not miss AOC-4 for the client it is thinking about. It misses it for the one nobody opened this month — and the additional fee runs at a flat amount a day with no ceiling, so it keeps growing quietly until somebody looks. This keeps every company and LLP on one board, dates each obligation from that entity's own financial year and its own annual general meeting, and puts a number on what the silence is costing.</p>
+    <div class="who">
+      <span class="pill">Practising company secretaries · Pvt Ltd, OPC, small company, LLP</span>
+      <span class="pill reg">Companies Act 2013 · LLP Act 2008 · MCA Rules</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It is a register of entities, not a calculator for one filing. You put in each client — what it is, when it was incorporated, whether it is a small company, how many people hold a DIN, whether it owes micro or small suppliers past the payment period — and the tool does five things with that.</p>
+
+    <p><strong>It works out the financial years.</strong> Not everybody's year is 1 April to 31 March. A company incorporated in January, February or March makes up its first financial statement to the 31st of March of the <em>following</em> year under the proviso to s.2(41), so its first year runs fourteen or fifteen months and it owes no annual filing at all for the stub. An LLP incorporated after the 30th of September <em>may</em> do the same under s.2(1)(l) — may, not must, so the tool asks rather than assuming. Getting this wrong is the quiet way to chase a client for a filing that is not due, or to miss one that is.</p>
+
+    <p><strong>It dates every obligation from the entity's own facts.</strong> AOC-4 and MGT-7 do not fall on fixed dates: they run from the annual general meeting. Record the meeting as held on the 15th of August and both deadlines move with it — AOC-4 to the 13th of September, the annual return to the 13th of October. Where no meeting is recorded, the tool uses the last date on which it could lawfully have been held, which is what s.92(4) directs in terms, and says on the row that that is what it has done. A One Person Company holds no meeting at all and files AOC-4 within 180 days of the year end instead.</p>
+
+    <p><strong>It prices the delay, and refuses to price what it cannot stand behind.</strong> The additional fee for a late AOC-4, MGT-7 or LLP Form 8 or 11 is a flat amount per day with no ceiling, so the board shows what has run up, and what one more day adds across the whole practice. Director KYC is a flat fee per person on reactivating the deactivated number. For DPT-3, ADT-1 and MSME-1 the fee steps by bands of a <em>normal</em> fee that itself depends on authorised capital — so the tool tracks the row, marks it unpriced, keeps it out of the total, and says why. A total that quietly includes a guess is worse than one that says what it has left out.</p>
+
+    <p><strong>It tracks the papers, not only the dates.</strong> "File AOC-4" is not one task. It is the signed balance sheet, the auditor's report, the board's report and its annexures, AOC-2 for related party contracts, AOC-1 for subsidiaries, the resolution adopting the accounts, and a digital signature that works. Every form carries its own document checklist that you tick off as things arrive, so the useful question in the last week of October — how much of this is already in hand, for which clients — has an answer.</p>
+
+    <p><strong>It gives you a work list.</strong> One flat agenda across every client, in date order, with everything already overdue at the top however old it is, exportable as a CSV or as an <code>.ics</code> file of all-day events with reminders, which your own calendar will take.</p>
+
+    <h2>Who it's for</h2>
+    <p>Practising company secretaries and the chartered accountants who keep small companies' filings on time — the practice carrying thirty or eighty entities where nobody is paid to notice that one of them has not filed since 2023. It is just as usable by the founder of a single private limited company or LLP who would rather keep their own calendar than find out from a notice.</p>
+    <p>If you want the fee bands and the full penalty picture for <em>one</em> entity, the sibling Open MSME tool <a href="https://sreenivas-sadhu-prabhakara.github.io/roc-mca-llp-filing-deadline-penalty/">ROC/MCA + LLP filing deadline &amp; penalty tracker</a> does exactly that in a single page. This one is the portfolio: many entities, their filing history, their papers, and their running exposure.</p>
+
+    <h2>A worked example</h2>
+    <p>Acme Widgets Private Limited, incorporated 1 June 2019, not a small company, two directors holding DINs, with amounts outstanding to micro and small suppliers. Asked about on 8 December 2026, for the financial year that closed on 31 March 2026:</p>
+    <table class="breakdown">
+      <thead><tr><th>Obligation</th><th>Due</th><th>How it is dated</th></tr></thead>
+      <tbody>
+        <tr><td>MSME-1, April–September 2025</td><td>31 Oct 2025</td><td>A fixed date in the 2019 Order</td></tr>
+        <tr><td>MSME-1, October 2025–March 2026</td><td>30 Apr 2026</td><td>A fixed date in the 2019 Order</td></tr>
+        <tr><td>DPT-3, return of deposits</td><td>30 Jun 2026</td><td>Rule 16, for the position at 31 March</td></tr>
+        <tr><td>Annual general meeting</td><td>30 Sep 2026</td><td>Six months from the year end, s.96(1)</td></tr>
+        <tr><td>DIR-3 KYC, both directors</td><td>30 Sep 2026</td><td>Rule 12A, the next financial year's 30 September</td></tr>
+        <tr><td>AOC-4, financial statements</td><td>29 Oct 2026</td><td>Thirty days from the last permissible meeting date</td></tr>
+        <tr><td>MGT-7, annual return</td><td>28 Nov 2026</td><td>Sixty days from the same</td></tr>
+      </tbody>
+    </table>
+    <p>On 8 December 2026 with none of it filed, AOC-4 is forty days late and has run up <strong>₹4,000</strong> at ₹100 a day, becoming ₹4,100 tomorrow; MGT-7 is ten days late at ₹1,000; the two directors' KYC is <strong>₹10,000</strong> flat. That is ₹15,000 the tool will stand behind. Four further rows — both halves of MSME-1, DPT-3 and the meeting itself — are late and are reported unpriced, because their consequence is a slab fee or an adjudication that this tool is not going to invent a number for.</p>
+    <p>Now record the meeting as actually held on 15 August 2026. AOC-4 moves to 13 September and MGT-7 to 13 October, and both get <em>worse</em>: holding the meeting early does not buy time on the filings, it starts their clocks sooner. That is the fact a list of fixed dates cannot give you.</p>
+
+    <h2>The rules it implements</h2>
+    <table class="breakdown">
+      <thead><tr><th>Form</th><th>Timing</th><th>Provision</th></tr></thead>
+      <tbody>
+        <tr><td>Annual general meeting</td><td>Six months from the year end; nine for the first</td><td>Companies Act, 2013 s.96(1)</td></tr>
+        <tr><td>AOC-4</td><td>Thirty days from the meeting; OPC, 180 days from the year end</td><td>s.137(1) and its proviso</td></tr>
+        <tr><td>MGT-7 / MGT-7A</td><td>Sixty days from the meeting, or from when it should have been held</td><td>s.92(4); Rule 11, Companies (Management and Administration) Rules, 2014</td></tr>
+        <tr><td>ADT-1</td><td>Fifteen days from the meeting appointing the auditor</td><td>s.139(1); Rule 4(2), Companies (Audit and Auditors) Rules, 2014</td></tr>
+        <tr><td>DPT-3</td><td>30 June, for the position at 31 March</td><td>Rule 16, Companies (Acceptance of Deposits) Rules, 2014</td></tr>
+        <tr><td>DIR-3 KYC</td><td>30 September of the next financial year, per DIN holder</td><td>Rule 12A, Companies (Appointment and Qualification of Directors) Rules, 2014</td></tr>
+        <tr><td>MSME-1</td><td>31 October and 30 April, half-yearly</td><td>Specified Companies Order, 2019 under s.405</td></tr>
+        <tr><td>LLP Form 11</td><td>Sixty days from the year end — 30 May</td><td>LLP Act, 2008 s.35; Rule 25(1), LLP Rules, 2009</td></tr>
+        <tr><td>LLP Form 8</td><td>Thirty days from six months after the year end — 30 October</td><td>LLP Act, 2008 s.34(2)–(3); Rule 24, LLP Rules, 2009</td></tr>
+        <tr><td>Financial year</td><td>1 April to 31 March, with a longer first year</td><td>s.2(41); LLP Act s.2(1)(l)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Every rate, period and threshold is editable inside the tool and labelled <em>check current rules</em>. MCA amends the fee tables by notification, has revised the small-company thresholds more than once, and has waived or extended deadlines by general circular after the statutory date had already passed. The shipped defaults — ₹100 a day for the daily-fee forms, ₹5,000 per person for late director KYC — are starting points, not a table this tool can stand behind year on year.</p>
+
+    <h2>How to run it</h2>
+    <pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/roc-mca-annual-compliance-calendar.git
+cd roc-mca-annual-compliance-calendar
+go build -o roc-mca-annual-compliance-calendar .
+./roc-mca-annual-compliance-calendar -addr 127.0.0.1:8080 -data ./my-practice.json</code></pre>
+    <p>Then open <code>http://127.0.0.1:8080</code>. Go 1.25 and nothing else — no database, no package manager, no build step for the interface. The register is one plain JSON file at the path you give <code>-data</code>, written only to you, so it can sit in a folder that is already backed up.</p>
+    <pre><code>gofmt -l .      # must print nothing
+go vet ./...
+go test ./...   # the whole rule set, on fixtures</code></pre>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li><strong>It files nothing.</strong> There is no connection to MCA21, no credentials, no upload. It makes no outbound network request of any kind — no telemetry, no update check. Everything stays on your machine.</li>
+      <li><strong>Extensions and waivers</strong> granted by general circular are not modelled; the statutory dates are used. Move the <em>as of</em> date or edit a rate to model a relaxation.</li>
+      <li><strong>Penalties</strong> under s.92(5), s.137(3), s.99, s.405(4) and LLP Act s.34 and s.35 are described, not computed. They are the Registrar's and the Tribunal's to decide.</li>
+      <li><strong>Slab fees</strong> that step by bands of a normal fee tied to authorised capital are tracked and left unpriced. The sibling deadline-and-penalty tool prices those bands for a single entity.</li>
+      <li><strong>Event-based filings</strong> — DIR-12, MGT-14, INC-22, SH-7, CHG-1, BEN-2, PAS-6, INC-20A, LLP Forms 3 and 4, CSR-2, AOC-4 CFS and XBRL, and listed-company filings — are out of scope. This is an annual calendar.</li>
+      <li><strong>Small-company status is your call.</strong> The s.2(85) thresholds are revised from time to time and are not hard-coded. Tick the box.</li>
+      <li><strong>Day counting.</strong> A period from an event counts the day of the event as day one, giving the earlier of the two readings. A period from the close of a year starts the day after it. Where a single day decides it, file early.</li>
+    </ul>
+    <p class="note">A planning aid, not legal advice. Confirm every date and every figure against the current Act, Rules and MCA circulars before you rely on it or give a client a number.</p>
+
+    <h2>Open MSME</h2>
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>, open-source tools for micro and small businesses in India and the Philippines. MIT licensed. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/roc-mca-annual-compliance-calendar">Source on GitHub</a>.</p>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — open-source software for micro and small businesses. MIT licensed.</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

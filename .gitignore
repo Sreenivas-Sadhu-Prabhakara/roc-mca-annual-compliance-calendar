@@ -1,0 +1,20 @@
+# the built binary
+/roc-mca-annual-compliance-calendar
+/roc-mca-annual-compliance-calendar.exe
+
+# the register — these are somebody's clients and their filing positions,
+# never commit them
+*-data.json
+*-data.json.tmp-*
+compliance-calendar.csv
+entity-register.csv
+
+# this agent's scratch space
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
